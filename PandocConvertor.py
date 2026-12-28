@@ -147,7 +147,7 @@ class PandocConvertorCommand(sublime_plugin.TextCommand):
         # Check for templates and styles options
         cmd = self.template(cmd, target, contents)
         # Adapt the path of the figures included (if any)
-        re_img = "!\[.*\]\((.+)\)"  # Regex to find the figures
+        re_img = r"!\[.*\]\((.+)\)"  # Regex to find the figures
         for match in re.finditer(re_img, contents):
             contents = contents.replace(match.group(1), os.path.join(dir_path, match.group(1)))
         return cmd, openAfter, contents
