@@ -36,18 +36,18 @@ class PandocTableCommand(sublime_plugin.TextCommand):
 
     def format_txt(self, txt):
         # Remove previous table structure markers (---, ===, +, |)
-        txt = re.sub("-{3,}|={3,}|\+|\|", "", txt)
+        txt = re.sub(r"-{3,}|={3,}|\+|\|", "", txt)
         # Split text by lines
         txt = txt.split('\n')
         # Split lines by cells and create a list of lists of cells
         new_txt = []
         for line in txt:
             if line != "":
-                line = re.sub("\s+$", "", line)
-                line_split = re.compile('\t|\s{2,}').split(line)
+                line = re.sub(r"\s+$", "", line)
+                line_split = re.compile(r'\t|\s{2,}').split(line)
                 new_line = []
                 for cell in line_split:
-                    new_line.append(re.sub("^\s+", "", cell))
+                    new_line.append(re.sub(r"^\s+", "", cell))
                 new_txt.append(new_line)
         return new_txt
 
